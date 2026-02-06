@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: kafkaProtobufProject
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      # Genel ayarlar
+      auto-offset-reset: earliest
+
+      # Bizim özel ayarlarımız (Custom Configs)
+      properties:
+        transaction-group-id: trx-batch-group
+        batch-size: 500         # MAX_POLL_RECORDS
+        fetch-wait-ms: 200      # FETCH_MAX_WAIT_MS
+        concurrency: 3          # Thread sayısı
+
+# --- LOGLAMA AYARLARI (SESSİZ MOD) ---
+logging:
+  level:
+    root: INFO
+    # Spring Framework'ün genel gürültüsünü kes
+    org.springframework: WARN
+    # Kafka'nın o kalabalık loglarını sadece hata varsa göster
+    org.apache.kafka: WARN
+    org.springframework.kafka: WARN
+    # Bizim kendi paketimiz konuşsun (Log kullanırsan diye)
+    com.example.kafkaprotobufproject: INFO
+
+# Uygulama içindeki Topic ve Log tanımları
+app:
+  topics:
+    transaction: transaction-topic
+    reference: vodafone-general-updates
